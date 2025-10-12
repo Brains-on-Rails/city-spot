@@ -3,17 +3,35 @@
     import {onMount} from 'svelte';
     import {scale, fade} from 'svelte/transition';
     import {SvelteMap} from "svelte/reactivity";
-    // import lightGallery from 'lightgallery';
-    // import lgZoom from 'lightgallery/plugins/zoom';
-    // import lgThumbnail from 'lightgallery/plugins/thumbnail';
+    import PhotoSwipeLightbox from 'photoswipe/lightbox';
+    import 'photoswipe/style.css'
 
 
     let uploads = new SvelteMap();
     let errors = $state([]);
     let {csrfToken, uploadsToken, uploadsUrl, modelName} = $props();
+    let lightboxImages = [];
+    let lightbox;
 
-    onMount(() => {
+    $effect(() => {
+        initPhotoSwipe();
     })
+
+    function initPhotoSwipe() {
+        lightboxImages = Array.from(uploads.values()).map(upload => {
+            if (!upload.result) return;
+            return {
+                src: upload.result?.url,
+                width: upload.result?.width,
+                height: upload.result?.height,
+                title: upload.file.name,
+            }
+        })
+        lightbox = new PhotoSwipeLightbox({
+            dataSource: lightboxImages,
+            pswpModule: () => import('photoswipe'),
+        })
+    }
 
     async function handleFileInput(event) {
         const files = Array.from(event.target.files)
@@ -75,6 +93,11 @@
         uploads.set(file.id, {file, loading: true});
     }
 
+    function openPhoto(id) {
+        const index = lightboxImages.findIndex(image => image.src === uploads.get(id).result.url);
+        lightbox.loadAndOpen(index);
+    }
+
 </script>
 
 {#each errors as error}
@@ -99,7 +122,8 @@
                     </div>
                 </div>
             {:else}
-                <div in:scale={{duration:500}} class="card card-compact w-auto bg-base-100 shadow-xl relative">
+                <div in:scale={{duration:500}}
+                     class="card card-compact w-auto bg-base-100 shadow-xl relative">
                     <button aria-label="delete image"
                             onclick="{() => unpinImage(id)}"
                             class="z-50 btn p-2 badge badge-warning hover:badge-error active:shadow-none absolute top-[-0.5rem] right-[-0.5rem]">
@@ -109,8 +133,9 @@
                                   clip-rule="evenodd"/>
                         </svg>
                     </button>
-                    <img src="{upload.result.url}" alt="{upload.file.name}"
-                         class="z-10 w-full h-full min-h-20 min-w-10 object-cover"/>
+                        <img src="{upload.result.url}" alt="{upload.file.name}"
+                             onclick="{() => openPhoto(id)}"
+                             class="z-10 cursor-pointer w-full h-full min-h-20 min-w-10 object-cover"/>
                 </div>
             {/if}
         </div>

@@ -11,6 +11,7 @@ class UploadsController < ApplicationController
       content_type: params[:file]&.content_type
     )
 
+    blob.analyze
 
     render json: {
       signed_id: blob.signed_id,
