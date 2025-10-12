@@ -71,7 +71,6 @@ RSpec.configure do |config|
   # config.filter_gems_from_backtrace("gem name")
 end
 
-
 RSpec.configure do |config|
   config.before(:each, type: :system, mobile: true) do
     driven_by(:selenium_chrome_mobile)

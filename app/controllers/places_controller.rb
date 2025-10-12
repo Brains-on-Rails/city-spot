@@ -11,7 +11,7 @@ class PlacesController < ApplicationController
   end
 
   def create
-    @place = Place.new(place_params)
+    @place = @current_user.created_places.new(place_params)
     @form_id = view_context.dom_id(@place, :form)
 
     if @place.save
