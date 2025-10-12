@@ -81,3 +81,4 @@ gem "validates_email_format_of", "~> 1.8"
 gem "rails-i18n", "~> 8.0"
 
 gem "active_storage_validations", "~> 3.0"
+gem "image_processing", "~> 1.14"

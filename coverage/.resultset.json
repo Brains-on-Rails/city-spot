@@ -1,31 +1,69 @@
 {
   "RSpec": {
     "coverage": {
-      "/home/greg/rubymineProjects/city-spot/app/controllers/places_controller.rb": {
+      "/home/greg/rubymineProjects/city-spot/app/models/place_upload_token.rb": {
+        "lines": [
+          1,
+          1,
+          null,
+          1,
+          null,
+          1,
+          1,
+          null,
+          null,
+          1,
+          0,
+          0,
+          null,
+          0,
+          null,
+          null,
+          null,
+          1,
+          null,
+          1,
+          2,
+          2,
+          null,
+          null,
+          1,
+          2,
+          null,
+          null,
+          1,
+          2,
+          null,
+          null,
+          null
+        ]
+      },
+      "/home/greg/rubymineProjects/city-spot/app/models/application_record.rb": {
+        "lines": [
+          1,
+          1,
+          null
+        ]
+      },
+      "/home/greg/rubymineProjects/city-spot/app/controllers/uploads_controller.rb": {
         "lines": [
           1,
           null,
           1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          null,
+          null,
           null,
           null,
           null,
           1,
-          0,
-          0,
-          0,
-          null,
           null,
           1,
-          0,
-          0,
           null,
-          0,
-          0,
-          null,
-          0,
-          0,
-          0,
-          0,
           null,
           null,
           null,
@@ -38,7 +76,30 @@
           1,
           null,
           1,
+          1,
+          1,
           0,
+          null,
+          1,
+          1,
+          0,
+          null,
+          1,
+          null,
+          1,
+          null,
+          null,
+          1,
+          1,
+          null,
+          null,
+          1,
+          1,
+          null,
+          null,
+          1,
+          1,
+          null,
           null
         ]
       },
@@ -61,27 +122,14 @@
           null
         ]
       },
-      "/home/greg/rubymineProjects/city-spot/app/controllers/uploads_controller.rb": {
+      "/home/greg/rubymineProjects/city-spot/app/controllers/places_controller.rb": {
         "lines": [
           0,
           null,
           0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          null,
           null,
           0,
-          0,
-          0,
-          0,
-          0,
+          null,
           0,
           0,
           0,
@@ -89,7 +137,11 @@
           0,
           null,
           0,
+          0,
+          0,
           null,
+          0,
+          0,
           0,
           0,
           0,
@@ -105,22 +157,8 @@
           0,
           null,
           0,
-          0,
-          0,
           null,
           0,
-          0,
-          0,
-          null,
-          0,
-          0,
-          0,
-          0
-        ],
-        "branches": {}
-      },
-      "/home/greg/rubymineProjects/city-spot/app/models/application_record.rb": {
-        "lines": [
           0,
           0,
           0
@@ -190,44 +228,6 @@
         ],
         "branches": {}
       },
-      "/home/greg/rubymineProjects/city-spot/app/models/place_upload_token.rb": {
-        "lines": [
-          0,
-          0,
-          null,
-          0,
-          null,
-          0,
-          0,
-          0,
-          null,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          null,
-          0,
-          null,
-          0,
-          0,
-          0,
-          0,
-          null,
-          0,
-          0,
-          0,
-          null,
-          0,
-          0,
-          0,
-          null,
-          0
-        ],
-        "branches": {}
-      },
       "/home/greg/rubymineProjects/city-spot/app/models/user.rb": {
         "lines": [
           0,
@@ -243,6 +243,6 @@
         "branches": {}
       }
     },
-    "timestamp": 1760195799
+    "timestamp": 1760265579
   }
 }

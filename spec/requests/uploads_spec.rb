@@ -80,6 +80,13 @@ RSpec.describe "Uploads", type: :request do
       expect(json["signed_id"]).to be_present
     end
 
+    it "returns width and height for a valid file" do
+      post uploads_path, params: { file: file, token: token.token }
+      json = JSON.parse(response.body)
+      expect(json["width"]).to be_present
+      expect(json["height"]).to be_present
+    end
+
     it "returns file url for a valid file" do
       post uploads_path, params: { file: file, token: token.token }
       json = JSON.parse(response.body)
