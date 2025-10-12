@@ -89,14 +89,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_10_090904) do
     t.index ["name"], name: "index_places_on_name", unique: true
   end
 
-  create_table "points", force: :cascade do |t|
-    t.string "name"
-    t.geography "geom", limit: {srid: 4326, type: "st_point", geographic: true}
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["geom"], name: "index_points_on_geom", using: :gist
-  end
-
   create_table "users", force: :cascade do |t|
     t.string "name", null: false
     t.string "email", null: false
